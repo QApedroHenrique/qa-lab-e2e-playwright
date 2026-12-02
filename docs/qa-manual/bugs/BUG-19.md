@@ -32,3 +32,5 @@ em Finish, gera um pedido vazio.
 
 ## Automação
 ✅ **Candidato** de baixa prioridade. A navegação é determinística, e o formato "$0" vs "$0.00" é fácil de verificar.
+
+🤖 **Automatizado (CT-DEF-16, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

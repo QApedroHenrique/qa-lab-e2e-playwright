@@ -22,10 +22,19 @@ foi reproduzido, isolado e transformado em teste automatizado que monitora o def
 | BUG-09 | Pedido "concluído" com carrinho vazio | `standard_user` | 🔴 | CT-DEF-09 |
 | BUG-10 | "Reset App State" não atualiza os botões | `standard_user` | 🟢 | CT-DEF-10 |
 | BUG-11 | Produto inexistente mostra preço "$√-1" e botão de compra | `standard_user` | 🟢 | CT-DEF-11 |
+| BUG-13 | [Ícone do carrinho não pode ser acessado pelo teclado](qa-manual/bugs/BUG-13.md) | `standard_user` | 🔴 | CT-DEF-12 |
+| BUG-14 | [Checkout aceita nome, sobrenome e CEP só com espaços](qa-manual/bugs/BUG-14.md) | `standard_user` | 🔴 | CT-DEF-13 |
+| BUG-15 | [Checkout aceita CEP com letras e símbolos (parte automatizada)](qa-manual/bugs/BUG-15.md) | `standard_user` | 🟡 | CT-DEF-14 |
+| BUG-18 | [Lazy Load lista o tamanho L duas vezes](qa-manual/bugs/BUG-18.md) | `standard_user` | 🟡 | CT-DEF-15 |
+| BUG-19 | ["Voltar" após a compra mostra resumo zerado com Finish ativo](qa-manual/bugs/BUG-19.md) | `standard_user` | 🟢 | CT-DEF-16 |
+| BUG-21 | [Campos do checkout sem `autocomplete`](qa-manual/bugs/BUG-21.md) | `standard_user` | 🟡 | CT-DEF-17 |
+| BUG-22 | [Mesmo título em todas as páginas e nenhum `h1`](qa-manual/bugs/BUG-22.md) | `standard_user` | 🟢 | CT-DEF-18 |
+| BUG-23 | [Pontos do slider pequenos demais para o toque](qa-manual/bugs/BUG-23.md) | `standard_user` | 🟢 | CT-MOB-06 |
 
-> **BUG-13 a BUG-25** foram achados no [estudo de caso de QA manual](qa-manual/README.md) e estão em
-> [`qa-manual/bugs/`](qa-manual/bugs/). Eles não entram nesta tabela, que lista só os defeitos monitorados por teste
-> automatizado (o CI confere isso). Quando um deles for automatizado, a linha dele vem para cá.
+> **BUG-13 a BUG-25** foram achados no [estudo de caso de QA manual](qa-manual/README.md), com passos e evidências em
+> [`qa-manual/bugs/`](qa-manual/bugs/). Os 8 marcados como candidatos **viraram teste** e estão na tabela acima
+> (o CI confere que todo bug da tabela tem teste). Os outros 5 (16, 17, 20, 24, 25) dependem de julgamento visual,
+> de tempo ou de documento, e continuam só no estudo manual.
 >
 > Há ainda o **BUG-12** (intermitente, no fim deste documento). BUG-09, BUG-10 e BUG-11 acontecem com o usuário **padrão**, ou seja, não fazem parte dos usuários "quebrados"
 > de propósito: foram achados explorando valores-limite (carrinho vazio, id inexistente) e transições de estado.

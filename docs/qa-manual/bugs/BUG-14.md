@@ -39,3 +39,5 @@ A validação confere `valor !== ''`, sem remover os espaços (`trim`) antes. **
 ## Automação
 ✅ **Candidato.** Determinístico e barato: um teste orientado a dados no CT-CHK-03, com a entrada `"   "` em cada
 campo, marcado com `test.fail`.
+
+🤖 **Automatizado (CT-DEF-13, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

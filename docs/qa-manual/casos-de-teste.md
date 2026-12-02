@@ -34,19 +34,19 @@ ver [observações](#observações-sem-bug))
 ## Carrinho
 | ID | Cenário | Passos | Esperado | Técnica | Status | Automação |
 |---|---|---|---|---|---|---|
-| CTM-CAR-01 | Chegar ao carrinho só com teclado | Adicionar produto → Tab desde o topo (Chromium, Firefox, WebKit) | Carrinho recebe foco e abre com Enter | ACS | ❌ [BUG-13](bugs/BUG-13.md) | Candidato |
+| CTM-CAR-01 | Chegar ao carrinho só com teclado | Adicionar produto → Tab desde o topo (Chromium, Firefox, WebKit) | Carrinho recebe foco e abre com Enter | ACS | ❌ [BUG-13](bugs/BUG-13.md) | Automatizado (CT-DEF-12) |
 | CTM-CAR-02 | Nome acessível do carrinho | Ler o `aria-label` com 0 e 1 item | "Cart, empty" / "Cart, 1 item" | ACS | ⚠️ O-04 | n/a |
 | CTM-CAR-03 | Alterar quantidade | Na página do carrinho, tentar mudar a quantidade | Campo editável ou botões +/− | EXP | ⚠️ O-05 | n/a |
 
 ## Checkout
 | ID | Cenário | Passos | Esperado | Técnica | Status | Automação |
 |---|---|---|---|---|---|---|
-| CTM-CHK-01 | Campos só com espaços | 3 espaços em nome, sobrenome e CEP → Continue | "Error: First Name is required" | PE, SE | ❌ [BUG-14](bugs/BUG-14.md) | Candidato |
-| CTM-CHK-02 | CEP com letras e símbolos | CEP `abc!@#` → Continue | Mensagem de CEP inválido | PE | ❌ [BUG-15](bugs/BUG-15.md) | Candidato* |
-| CTM-CHK-03 | Nome muito longo | Nome com 150 caracteres → Continue | Limite no campo ou mensagem | AVL | ❌ [BUG-15](bugs/BUG-15.md) | Candidato* |
-| CTM-CHK-04 | Rótulos e preenchimento automático | Preencher os 3 campos; conferir `<label>`, `aria-label` e `autocomplete` | Rótulo visível depois de preencher; `autocomplete` correto | ACS | ❌ [BUG-21](bugs/BUG-21.md) | Candidato |
+| CTM-CHK-01 | Campos só com espaços | 3 espaços em nome, sobrenome e CEP → Continue | "Error: First Name is required" | PE, SE | ❌ [BUG-14](bugs/BUG-14.md) | Automatizado (CT-DEF-13) |
+| CTM-CHK-02 | CEP com letras e símbolos | CEP `abc!@#` → Continue | Mensagem de CEP inválido | PE | ❌ [BUG-15](bugs/BUG-15.md) | Automatizado (CT-DEF-14) |
+| CTM-CHK-03 | Nome muito longo | Nome com 150 caracteres → Continue | Limite no campo ou mensagem | AVL | ❌ [BUG-15](bugs/BUG-15.md) | Automatizado (CT-DEF-14) |
+| CTM-CHK-04 | Rótulos e preenchimento automático | Preencher os 3 campos; conferir `<label>`, `aria-label` e `autocomplete` | Rótulo visível depois de preencher; `autocomplete` correto | ACS | ❌ [BUG-21](bugs/BUG-21.md) | Automatizado (CT-DEF-17) |
 | CTM-CHK-05 | Cancel nos dois passos | Cancel no passo 1; Cancel no passo 2 (resumo) | Os dois voltam ao mesmo lugar (carrinho) | TE | ⚠️ O-06 | n/a |
-| CTM-CHK-06 | Voltar depois de concluir | Concluir pedido → botão Voltar do navegador | Não exibe resumo zerado com Finish ativo | TE | ❌ [BUG-19](bugs/BUG-19.md) | Candidato |
+| CTM-CHK-06 | Voltar depois de concluir | Concluir pedido → botão Voltar do navegador | Não exibe resumo zerado com Finish ativo | TE | ❌ [BUG-19](bugs/BUG-19.md) | Automatizado (CT-DEF-16) |
 | CTM-CHK-07 | Erro de campo anunciado | Continue com tudo vazio → papel ARIA da mensagem | `role="alert"` | ACS | ✅ | Candidato |
 
 \* Depois que o produto definir o formato do CEP.
@@ -68,7 +68,7 @@ Botão **Generate PDF order**, na tela de pedido concluído (funcionalidade sem 
 | ID | Cenário | Passos | Esperado | Técnica | Status | Automação |
 |---|---|---|---|---|---|---|
 | CTM-DIN-01 | Lazy Load carrega ao rolar | Abrir e rolar até o fim | Novos itens a cada rolagem | EXP | ✅ | Candidato |
-| CTM-DIN-02 | Lazy Load sem repetição | Rolar 3 levas e ler os nomes | Cada produto/tamanho uma vez; lista termina | EXP | ❌ [BUG-18](bugs/BUG-18.md) | Candidato |
+| CTM-DIN-02 | Lazy Load sem repetição | Rolar 3 levas e ler os nomes | Cada produto/tamanho uma vez; lista termina | EXP | ❌ [BUG-18](bugs/BUG-18.md) | Automatizado (CT-DEF-15) |
 | CTM-DIN-03 | Spinner | Abrir a página e observar | Indicador de carregamento e depois os 6 produtos | EXP | ✅ (~3 s) | Manual |
 | CTM-DIN-04 | Slider pode ser pausado | Parar o mouse sobre o card; procurar controle de pausa | Pausa no hover ou botão de pausa | ACS | ❌ [BUG-17](bugs/BUG-17.md) | Manual (tempo) |
 | CTM-DIN-05 | Pontos do slider | Clicar no 6º ponto | Mostra o 6º produto (Fleece Jacket) | EXP | ✅ | Candidato |
@@ -79,14 +79,14 @@ Botão **Generate PDF order**, na tela de pedido concluído (funcionalidade sem 
 |---|---|---|---|---|---|---|
 | CTM-NAV-01 | Status HTTP das páginas internas | `curl` em `/cart.html` (e outras 3) | 200 | SE | ❌ [BUG-24](bugs/BUG-24.md) | Fora do E2E |
 | CTM-NAV-02 | Endereço inexistente | Abrir `/pagina-inexistente.html` | Página "não encontrada" com link de volta | SE | ❌ [BUG-24](bugs/BUG-24.md) | Candidato |
-| CTM-NAV-03 | Título da aba | Abrir 5 páginas e ler o título | Título específico por página | ACS | ❌ [BUG-22](bugs/BUG-22.md) | Candidato |
+| CTM-NAV-03 | Título da aba | Abrir 5 páginas e ler o título | Título específico por página | ACS | ❌ [BUG-22](bugs/BUG-22.md) | Automatizado (CT-DEF-18) |
 | CTM-NAV-04 | Duração da sessão | Ler a validade do cookie `session-username` ao entrar | Documentada | EXP | ✅ (10 min) | n/a |
 
 ## Acessibilidade
 | ID | Cenário | Passos | Esperado | Técnica | Status | Automação |
 |---|---|---|---|---|---|---|
 | CTM-ACS-01 | Foco visível | Tab pelos 5 primeiros elementos de Produtos | Elemento focado destacado | ACS | ❌ [BUG-16](bugs/BUG-16.md) | Manual |
-| CTM-ACS-02 | Cabeçalhos da página | Listar `h1`–`h6` em Produtos, Carrinho e Checkout | Um `h1` por página | ACS | ❌ [BUG-22](bugs/BUG-22.md) | Candidato |
+| CTM-ACS-02 | Cabeçalhos da página | Listar `h1`–`h6` em Produtos, Carrinho e Checkout | Um `h1` por página | ACS | ❌ [BUG-22](bugs/BUG-22.md) | Automatizado (CT-DEF-18) |
 
 ## Visual
 Comparação com a referência (`standard_user`), como num FQA contra o Figma. Detalhes no [BUG-20](bugs/BUG-20.md).
@@ -103,7 +103,7 @@ Pixel 7 (Chromium) e iPhone 15 (WebKit), emulados.
 | ID | Cenário | Passos | Esperado | Técnica | Status | Automação |
 |---|---|---|---|---|---|---|
 | CTM-MOB-01 | Sem rolagem horizontal na página nova | Abrir Lazy Load (e Produtos, como controle) | Conteúdo cabe na largura | EXP | ✅ | Candidato |
-| CTM-MOB-02 | Tamanho dos alvos de toque | Medir botão do menu e pontos do slider | ≥ 24×24 px | ACS | ❌ [BUG-23](bugs/BUG-23.md) | Candidato |
+| CTM-MOB-02 | Tamanho dos alvos de toque | Medir botão do menu e pontos do slider | ≥ 24×24 px | ACS | ❌ [BUG-23](bugs/BUG-23.md) | Automatizado (CT-MOB-06) |
 
 ---
 

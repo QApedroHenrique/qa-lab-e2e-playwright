@@ -39,3 +39,5 @@ os centros estão a 20 px um do outro.
 
 ## Automação
 ✅ **Candidato** de baixa prioridade (medir `boundingBox()` no projeto mobile).
+
+🤖 **Automatizado (CT-MOB-06, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

@@ -41,3 +41,5 @@ existente (CT-LOG-07) cobre só o login.
 ## Automação
 ✅ **Candidato.** É determinístico: um teste que aperta Tab até sair do cabeçalho e confere se o carrinho recebeu
 foco, marcado com `test.fail` enquanto o defeito existir.
+
+🤖 **Automatizado (CT-DEF-12, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

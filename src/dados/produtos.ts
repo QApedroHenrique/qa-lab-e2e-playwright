@@ -27,3 +27,13 @@ export const TODOS_OS_PRODUTOS: Produto[] = Object.values(PRODUTOS);
 
 /** Alíquota de imposto aplicada no checkout do site (8%). */
 export const ALIQUOTA_IMPOSTO = 0.08;
+
+/**
+ * Catálogo do "Dynamic Catalog › Lazy Load": as roupas aparecem uma vez por tamanho ("<nome> (M)"), os demais
+ * produtos uma vez só. 3 produtos + 3 roupas × 6 tamanhos = 21 entradas (oráculo do BUG-18).
+ */
+export const TAMANHOS = ['XS', 'S', 'M', 'L', 'XL', 'XXL'] as const;
+const ROUPAS: Produto[] = [PRODUTOS.camiseta, PRODUTOS.jaqueta, PRODUTOS.camisetaVermelha];
+export const CATALOGO_LAZY_LOAD: string[] = TODOS_OS_PRODUTOS.flatMap((p) =>
+  ROUPAS.includes(p) ? TAMANHOS.map((t) => `${p.nome} (${t})`) : [p.nome],
+);

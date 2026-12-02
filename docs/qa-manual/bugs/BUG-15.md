@@ -37,3 +37,6 @@ símbolos e limitar o tamanho; o formato exato (5 dígitos nos EUA, `00000-000` 
 
 ## Automação
 ✅ **Candidato**, depois que o produto definir a regra do CEP. Sem a regra, o teste não teria oráculo.
+
+🤖 **Automatizado em parte (CT-DEF-14, 2026-12-01):** só o CEP com símbolos, que vale para qualquer país. O formato
+exato do CEP e o limite do nome continuam esperando a regra de produto.

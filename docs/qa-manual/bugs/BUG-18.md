@@ -37,3 +37,5 @@ pergunta para o produto.
 
 ## Automação
 ✅ **Candidato** para o L duplicado (contar nomes únicos depois de rolar). O loop depende da decisão de produto.
+
+🤖 **Automatizado (CT-DEF-15, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

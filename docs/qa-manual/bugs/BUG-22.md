@@ -36,3 +36,5 @@ tela e não consegue pular direto para o conteúdo principal pelos cabeçalhos.
 
 ## Automação
 ✅ **Candidato** de baixa prioridade (`toHaveTitle` por página e contagem de `h1`).
+
+🤖 **Automatizado (CT-DEF-18, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

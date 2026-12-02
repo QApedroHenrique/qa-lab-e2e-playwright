@@ -38,3 +38,5 @@ O axe-core (CT-ACS-01) passa nesta tela porque aceita o placeholder como nome ac
 
 ## Automação
 ✅ **Candidato** para o `autocomplete` (verificação de atributo). A visibilidade do rótulo fica no checklist manual.
+
+🤖 **Automatizado (CT-DEF-17, 2026-12-01):** teste do comportamento correto, marcado com `test.fail` enquanto o defeito existir.

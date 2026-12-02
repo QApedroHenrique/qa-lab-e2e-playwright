@@ -7,6 +7,7 @@ import { CarrinhoPage } from '@paginas/CarrinhoPage';
 import { CheckoutDadosPage } from '@paginas/CheckoutDadosPage';
 import { CheckoutResumoPage } from '@paginas/CheckoutResumoPage';
 import { CheckoutConcluidoPage } from '@paginas/CheckoutConcluidoPage';
+import { CatalogoDinamicoPage } from '@paginas/CatalogoDinamicoPage';
 
 interface Opcoes {
   /**
@@ -24,6 +25,7 @@ interface Paginas {
   checkoutDados: CheckoutDadosPage;
   checkoutResumo: CheckoutResumoPage;
   checkoutConcluido: CheckoutConcluidoPage;
+  catalogoDinamico: CatalogoDinamicoPage;
 }
 
 export const test = base.extend<Opcoes & Paginas>({
@@ -49,6 +51,7 @@ export const test = base.extend<Opcoes & Paginas>({
   checkoutDados: async ({ page }, use) => use(new CheckoutDadosPage(page)),
   checkoutResumo: async ({ page }, use) => use(new CheckoutResumoPage(page)),
   checkoutConcluido: async ({ page }, use) => use(new CheckoutConcluidoPage(page)),
+  catalogoDinamico: async ({ page }, use) => use(new CatalogoDinamicoPage(page)),
 });
 
 export { expect, USUARIOS };

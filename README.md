@@ -8,7 +8,7 @@ com Page Objects, acessibilidade, defeitos reais documentados e CI no GitHub Act
 [![E2E](https://github.com/QApedroHenrique/qa-lab-e2e-playwright/actions/workflows/e2e.yml/badge.svg)](https://github.com/QApedroHenrique/qa-lab-e2e-playwright/actions/workflows/e2e.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Testes](https://img.shields.io/badge/execuções-293-blue)
+![Testes](https://img.shields.io/badge/execuções-310-blue)
 ![Defeitos](https://img.shields.io/badge/defeitos_automa%C3%A7%C3%A3o-12-red)
 ![QA manual](https://img.shields.io/badge/defeitos_QA_manual-13-orange)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
@@ -30,7 +30,7 @@ com Page Objects, acessibilidade, defeitos reais documentados e CI no GitHub Act
 
 Este projeto é um **robô que usa a loja como um cliente de verdade**: abre o site, faz login, coloca produtos no
 carrinho, preenche os dados e finaliza a compra, conferindo cada detalhe pelo caminho. Ele faz isso em
-**Chrome, Firefox e Safari** e em **dois celulares** (Android e iPhone), totalizando **293 verificações** a cada execução.
+**Chrome, Firefox e Safari** e em **dois celulares** (Android e iPhone), totalizando **310 verificações** a cada execução.
 
 - 🛒 **O cliente consegue comprar?** O fluxo inteiro, do login à confirmação do pedido.
 - 🧾 **A conta fecha?** Subtotal, imposto de 8% e total conferidos centavo por centavo.
@@ -79,7 +79,7 @@ passo, evidência anotada, impacto e a decisão justificada de virar ou não tes
 | Mobile | 5 | Sem rolagem horizontal, uma coluna, menu e compra **por toque** |
 | Acessibilidade | 3 | WCAG 2.1 A/AA com axe-core nas 7 telas |
 | Defeitos conhecidos | 11 | Comportamento correto com `test.fail`: monitora cada bug a cada execução |
-| **Total** | **51 casos** | **293 execuções** nos 5 projetos |
+| **Total** | **59 casos** | **310 execuções** nos 5 projetos |
 
 Catálogo completo com técnica ISTQB e prioridade: [**docs/casos-de-teste.md**](docs/casos-de-teste.md).
 
@@ -187,7 +187,7 @@ Pré-requisito: **Node.js 20+**.
 ```bash
 npm ci
 npx playwright install --with-deps   # baixa Chromium, Firefox e WebKit
-npm test                             # 293 execuções nos 5 projetos
+npm test                             # 310 execuções nos 5 projetos
 ```
 
 | Comando | O que faz |

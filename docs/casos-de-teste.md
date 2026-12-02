@@ -4,7 +4,7 @@ Catálogo dos casos automatizados. O ID aparece no nome do teste (`[CT-CHK-05] .
 relatório de execução ao documento e ao código. A consistência entre este arquivo e a suíte é verificada no CI
 (`npm run docs:verificar`).
 
-**Resumo:** 51 casos → 293 execuções (casos com várias entradas geram um teste por entrada, e cada teste roda
+**Resumo:** 59 casos → 310 execuções (casos com várias entradas geram um teste por entrada, e cada teste roda
 nos projetos indicados).
 
 **Projetos:** 🖥️ desktop = chromium, firefox e webkit · 📱 mobile = Pixel 7 e iPhone 15 · `C` = só chromium.
@@ -81,6 +81,7 @@ nos projetos indicados).
 | CT-MOB-03 | Menu lateral por toque | COMPAT | 🟡 | 📱 |
 | CT-MOB-04 | Compra completa só com toques | CU, COMPAT | 🔴 | 📱 |
 | CT-MOB-05 | Login cabe na tela, botão visível sem rolar | COMPAT | 🟡 | 📱 |
+| CT-MOB-06 | Pontos do slider com alvo de toque ≥ 24 px (WCAG 2.5.8) · defeito [BUG-23](qa-manual/bugs/BUG-23.md), `test.fail` | ACS | 🟢 | 📱 |
 
 ## Acessibilidade — `tests/acessibilidade.spec.ts`
 | ID | Cenário | Técnica | Prioridade | Projetos |
@@ -106,3 +107,10 @@ Detalhes, passos e evidências em [relatorio-de-defeitos.md](relatorio-de-defeit
 | CT-DEF-09 | Carrinho vazio não pode ser finalizado | BUG-09 | AVL | 🔴 | C |
 | CT-DEF-10 | Reset também volta os botões para "Add to cart" | BUG-10 | TE | 🟢 | C |
 | CT-DEF-11 | Produto inexistente não exibe preço nem botão de compra | BUG-11 | SE | 🟢 | C |
+| CT-DEF-12 | Carrinho entre as 3 primeiras paradas do Tab | BUG-13 | ACS | 🔴 | C |
+| CT-DEF-13 | Nome, sobrenome ou CEP só com espaços é recusado (3 entradas) | BUG-14 | PE | 🔴 | C |
+| CT-DEF-14 | CEP com símbolos é recusado | BUG-15 | PE | 🟡 | C |
+| CT-DEF-15 | Lazy Load: 21 primeiras entradas = catálogo, sem repetir | BUG-18 | SE | 🟡 | C |
+| CT-DEF-16 | "Voltar" após concluir não oferece Finish para pedido vazio | BUG-19 | TE | 🟢 | C |
+| CT-DEF-17 | `autocomplete` nos 3 campos do checkout (3 entradas) | BUG-21 | ACS | 🟡 | C |
+| CT-DEF-18 | Título próprio e um `h1` em 5 páginas internas (5 entradas) | BUG-22 | ACS | 🟢 | C |

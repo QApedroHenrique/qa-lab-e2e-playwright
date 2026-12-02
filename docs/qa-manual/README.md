@@ -14,7 +14,7 @@
 ---
 
 ## Por que teste manual se já existe automação?
-Teste automatizado só verifica o que alguém pensou em verificar. Esta loja tem 51 casos automatizados rodando em 5
+Teste automatizado só verifica o que alguém pensou em verificar. Esta loja tem 59 casos automatizados rodando em 5
 navegadores, axe-core em todas as telas e CI todo dia, e mesmo assim:
 
 - **quem usa só teclado não consegue comprar**: o carrinho não recebe foco ([BUG-13](bugs/BUG-13.md));
@@ -41,17 +41,17 @@ O resultado da comparação visual está no [BUG-20](bugs/BUG-20.md): 7 desvios 
 
 | ID | Resumo | Sev. | Prior. | Área | Vira automação? |
 |---|---|---|---|---|---|
-| [BUG-13](bugs/BUG-13.md) | Ícone do carrinho não pode ser acessado pelo teclado | 🔴 | P1 | Acessibilidade | ✅ Candidato |
-| [BUG-14](bugs/BUG-14.md) | Checkout aceita nome, sobrenome e CEP só com espaços | 🔴 | P1 | Checkout | ✅ Candidato |
-| [BUG-15](bugs/BUG-15.md) | Checkout não valida formato nem tamanho do nome e do CEP | 🟡 | P2 | Checkout | ✅ Depois de definir a regra |
+| [BUG-13](bugs/BUG-13.md) | Ícone do carrinho não pode ser acessado pelo teclado | 🔴 | P1 | Acessibilidade | 🤖 Automatizado (CT-DEF-12) |
+| [BUG-14](bugs/BUG-14.md) | Checkout aceita nome, sobrenome e CEP só com espaços | 🔴 | P1 | Checkout | 🤖 Automatizado (CT-DEF-13) |
+| [BUG-15](bugs/BUG-15.md) | Checkout não valida formato nem tamanho do nome e do CEP | 🟡 | P2 | Checkout | 🤖 Em parte: CEP com símbolos (CT-DEF-14) |
 | [BUG-16](bugs/BUG-16.md) | Não aparece indicação de foco ao navegar pelo teclado | 🟡 | P2 | Acessibilidade | ⚠️ Manual (julgamento visual) |
 | [BUG-17](bugs/BUG-17.md) | Slider troca a cada 2 s e não pode ser pausado | 🟡 | P2 | Dynamic Catalog | ❌ Manual (depende de tempo) |
-| [BUG-18](bugs/BUG-18.md) | Lazy Load lista o tamanho L duas vezes e repete o catálogo sem fim | 🟡 | P3 | Dynamic Catalog | ✅ Candidato |
-| [BUG-19](bugs/BUG-19.md) | "Voltar" depois da compra mostra resumo zerado com "$0" e Finish ativo | 🟢 | P3 | Checkout | ✅ Candidato |
+| [BUG-18](bugs/BUG-18.md) | Lazy Load lista o tamanho L duas vezes e repete o catálogo sem fim | 🟡 | P3 | Dynamic Catalog | 🤖 O L duplicado (CT-DEF-15) |
+| [BUG-19](bugs/BUG-19.md) | "Voltar" depois da compra mostra resumo zerado com "$0" e Finish ativo | 🟢 | P3 | Checkout | 🤖 Automatizado (CT-DEF-16) |
 | [BUG-20](bugs/BUG-20.md) | Layout do `visual_user` diverge da referência em 7 pontos | 🟡 | P2 | Visual | ⚠️ Manual (comparação visual) |
-| [BUG-21](bugs/BUG-21.md) | Campos do checkout só com placeholder e sem `autocomplete` | 🟡 | P2 | Acessibilidade | ✅ Candidato (`autocomplete`) |
-| [BUG-22](bugs/BUG-22.md) | Mesmo título em todas as páginas e nenhum `h1` | 🟢 | P3 | Acessibilidade | ✅ Candidato |
-| [BUG-23](bugs/BUG-23.md) | Botão do menu e pontos do slider pequenos demais para o toque | 🟢 | P3 | Mobile | ✅ Candidato |
+| [BUG-21](bugs/BUG-21.md) | Campos do checkout só com placeholder e sem `autocomplete` | 🟡 | P2 | Acessibilidade | 🤖 O `autocomplete` (CT-DEF-17) |
+| [BUG-22](bugs/BUG-22.md) | Mesmo título em todas as páginas e nenhum `h1` | 🟢 | P3 | Acessibilidade | 🤖 Automatizado (CT-DEF-18) |
+| [BUG-23](bugs/BUG-23.md) | Botão do menu e pontos do slider pequenos demais para o toque | 🟢 | P3 | Mobile | 🤖 Os pontos do slider (CT-MOB-06) |
 | [BUG-24](bugs/BUG-24.md) | Páginas internas respondem HTTP 404; URL inexistente mostra tela branca | 🟢 | P3 | Técnico | ⚠️ Fora do E2E (monitoramento) |
 | [BUG-25](bugs/BUG-25.md) | Recibo em PDF sem número do pedido e com hora diferente do nome do arquivo | 🟢 | P3 | Recibo | ❌ Manual (documento + fuso) |
 
@@ -76,8 +76,10 @@ Esta é a parte que mais interessa para quem mantém a suíte: o motivo de cada 
 | **Visual fora do escopo da automação** | BUG-20 | FQA manual a cada mudança de layout |
 | **Camada errada** (status HTTP não aparece na tela) | BUG-24 | Monitor de disponibilidade ou teste de API |
 
-**Decisão de automação:** 8 bugs são candidatos a teste automatizado (no padrão do projeto: teste do
-comportamento correto com `test.fail`); 5 continuam manuais, cada um com o motivo registrado no próprio bug.
+**Decisão de automação:** os 8 bugs candidatos **viraram teste automatizado** (CT-DEF-12 a CT-DEF-18 e CT-MOB-06, no
+padrão do projeto: teste do comportamento correto com `test.fail`). O BUG-15 entrou só em parte: sem regra de
+formato do CEP, o teste cobre o que vale para qualquer país (CEP sem símbolos). 5 continuam manuais, cada um com o
+motivo registrado no próprio bug.
 Automatizar um defeito que depende de tempo (BUG-17) iria contra a regra do projeto: teste que falha ao acaso
 destrói a confiança na suíte.
 
