@@ -4,14 +4,15 @@ Catálogo dos casos automatizados. O ID aparece no nome do teste (`[CT-CHK-05] .
 relatório de execução ao documento e ao código. A consistência entre este arquivo e a suíte é verificada no CI
 (`npm run docs:verificar`).
 
-**Resumo:** 59 casos → 310 execuções (casos com várias entradas geram um teste por entrada, e cada teste roda
+**Resumo:** 67 casos → 319 execuções (casos com várias entradas geram um teste por entrada, e cada teste roda
 nos projetos indicados).
 
 **Projetos:** 🖥️ desktop = chromium, firefox e webkit · 📱 mobile = Pixel 7 e iPhone 15 · `C` = só chromium.
 
 ### Técnicas (nomenclatura ISTQB CTFL)
 **PE** particionamento de equivalência · **AVL** valor-limite · **TD** tabela de decisão · **TE** transição de estado ·
-**CU** caso de uso (fluxo ponta a ponta) · **SE** suposição de erro · **ACS** acessibilidade · **COMPAT** compatibilidade
+**CU** caso de uso (fluxo ponta a ponta) · **SE** suposição de erro · **ACS** acessibilidade · **COMPAT** compatibilidade ·
+**VIS** comparação visual com referência aprovada (FQA automatizado)
 
 **Prioridade:** 🔴 alta (impede compra ou expõe dado) · 🟡 média · 🟢 baixa
 
@@ -90,6 +91,23 @@ nos projetos indicados).
 | CT-ACS-02 | Lista, detalhe, carrinho e dados de entrega sem violações | ACS | 🟡 | C |
 | CT-ACS-03 | Resumo e confirmação do pedido sem violações | ACS | 🟡 | C |
 
+## Visual — `tests/visual.spec.ts`
+Cada tela é comparada pixel a pixel com a **referência aprovada**: a tela do `standard_user` no chromium do CI
+(`ubuntu-24.04`), versionada em `tests/referencias-visuais/chromium-linux/`. A referência é gerada pelo workflow
+"Referências visuais" e só entra na `main` depois de alguém abrir as imagens. O texto do rodapé (com o ano) é mascarado.
+
+| ID | Cenário | Técnica | Prioridade | Projetos |
+|---|---|---|---|---|
+| CT-VIS-01 | Tela de login igual à referência | VIS | 🟡 | C |
+| CT-VIS-02 | Lista de produtos (página inteira) igual à referência | VIS | 🔴 | C |
+| CT-VIS-03 | Detalhe da mochila igual à referência | VIS | 🟡 | C |
+| CT-VIS-04 | Carrinho com um produto igual à referência | VIS | 🔴 | C |
+| CT-VIS-05 | Dados de entrega iguais à referência | VIS | 🟡 | C |
+| CT-VIS-06 | Resumo do pedido igual à referência | VIS | 🔴 | C |
+| CT-VIS-07 | Pedido concluído igual à referência | VIS | 🟢 | C |
+
+O CT-DEF-19 (`visual_user` × essa mesma referência, BUG-20) está na tabela de defeitos abaixo.
+
 ## Defeitos conhecidos — `tests/defeitos-conhecidos.spec.ts`
 Testes do comportamento **correto**, marcados com `test.fail` enquanto o defeito existir.
 Detalhes, passos e evidências em [relatorio-de-defeitos.md](relatorio-de-defeitos.md).
@@ -114,3 +132,4 @@ Detalhes, passos e evidências em [relatorio-de-defeitos.md](relatorio-de-defeit
 | CT-DEF-16 | "Voltar" após concluir não oferece Finish para pedido vazio | BUG-19 | TE | 🟢 | C |
 | CT-DEF-17 | `autocomplete` nos 3 campos do checkout (3 entradas) | BUG-21 | ACS | 🟡 | C |
 | CT-DEF-18 | Título próprio e um `h1` em 5 páginas internas (5 entradas) | BUG-22 | ACS | 🟢 | C |
+| CT-DEF-19 | `visual_user`: produtos e carrinho iguais à referência do `standard_user` (2 entradas, em `visual.spec.ts`) | BUG-20 | VIS | 🟡 | C |

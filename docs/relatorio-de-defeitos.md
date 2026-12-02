@@ -27,14 +27,15 @@ foi reproduzido, isolado e transformado em teste automatizado que monitora o def
 | BUG-15 | [Checkout aceita CEP com letras e símbolos (parte automatizada)](qa-manual/bugs/BUG-15.md) | `standard_user` | 🟡 | CT-DEF-14 |
 | BUG-18 | [Lazy Load lista o tamanho L duas vezes](qa-manual/bugs/BUG-18.md) | `standard_user` | 🟡 | CT-DEF-15 |
 | BUG-19 | ["Voltar" após a compra mostra resumo zerado com Finish ativo](qa-manual/bugs/BUG-19.md) | `standard_user` | 🟢 | CT-DEF-16 |
+| BUG-20 | [Layout do `visual_user` diverge da referência em 7 pontos](qa-manual/bugs/BUG-20.md) | `visual_user` | 🟡 | CT-DEF-19 |
 | BUG-21 | [Campos do checkout sem `autocomplete`](qa-manual/bugs/BUG-21.md) | `standard_user` | 🟡 | CT-DEF-17 |
 | BUG-22 | [Mesmo título em todas as páginas e nenhum `h1`](qa-manual/bugs/BUG-22.md) | `standard_user` | 🟢 | CT-DEF-18 |
 | BUG-23 | [Pontos do slider pequenos demais para o toque](qa-manual/bugs/BUG-23.md) | `standard_user` | 🟢 | CT-MOB-06 |
 
 > **BUG-13 a BUG-25** foram achados no [estudo de caso de QA manual](qa-manual/README.md), com passos e evidências em
-> [`qa-manual/bugs/`](qa-manual/bugs/). Os 8 marcados como candidatos **viraram teste** e estão na tabela acima
-> (o CI confere que todo bug da tabela tem teste). Os outros 5 (16, 17, 20, 24, 25) dependem de julgamento visual,
-> de tempo ou de documento, e continuam só no estudo manual.
+> [`qa-manual/bugs/`](qa-manual/bugs/). Os 8 marcados como candidatos **viraram teste**, e o BUG-20 também, com
+> o teste visual por screenshot (o CI confere que todo bug da tabela tem teste). Os outros 4 (16, 17, 24, 25)
+> dependem de julgamento visual, de tempo ou de documento, e continuam só no estudo manual.
 >
 > Há ainda o **BUG-12** (intermitente, no fim deste documento). BUG-09, BUG-10 e BUG-11 acontecem com o usuário **padrão**, ou seja, não fazem parte dos usuários "quebrados"
 > de propósito: foram achados explorando valores-limite (carrinho vazio, id inexistente) e transições de estado.

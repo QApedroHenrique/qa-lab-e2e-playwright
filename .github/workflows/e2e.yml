@@ -36,7 +36,9 @@ jobs:
   e2e:
     name: ${{ matrix.projeto }}
     needs: qualidade
-    runs-on: ubuntu-latest
+    # Versão fixa: o teste visual compara pixels, e fonte e anti-aliasing mudam com a versão do sistema.
+    # Trocar de versão = gerar referências novas (workflow "Referências visuais") no mesmo commit.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     strategy:
       fail-fast: false

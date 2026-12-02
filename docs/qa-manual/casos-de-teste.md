@@ -93,8 +93,8 @@ Comparação com a referência (`standard_user`), como num FQA contra o Figma. D
 
 | ID | Cenário | Passos | Esperado | Técnica | Status | Automação |
 |---|---|---|---|---|---|---|
-| CTM-VIS-01 | Produtos: `visual_user` × referência | Mesma janela, lado a lado | Igual à referência | VIS | ❌ [BUG-20](bugs/BUG-20.md) (6 desvios) | Manual |
-| CTM-VIS-02 | Carrinho: `visual_user` × referência | Mesmo item, lado a lado | Igual à referência | VIS | ❌ [BUG-20](bugs/BUG-20.md) (1 desvio) | Manual |
+| CTM-VIS-01 | Produtos: `visual_user` × referência | Mesma janela, lado a lado | Igual à referência | VIS | ❌ [BUG-20](bugs/BUG-20.md) (6 desvios) | Automatizado (CT-DEF-19) |
+| CTM-VIS-02 | Carrinho: `visual_user` × referência | Mesmo item, lado a lado | Igual à referência | VIS | ❌ [BUG-20](bugs/BUG-20.md) (1 desvio) | Automatizado (CT-DEF-19) |
 | CTM-VIS-03 | Resumo do `visual_user` | Comprar a mochila e ver o resumo | Valores do catálogo ($29.99 + $2.40 = $32.39) | VIS | ✅ (a lista mostra outro preço: BUG-07) | Já coberto (CT-DEF-07) |
 
 ## Mobile

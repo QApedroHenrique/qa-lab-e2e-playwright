@@ -14,7 +14,7 @@
 ---
 
 ## Por que teste manual se já existe automação?
-Teste automatizado só verifica o que alguém pensou em verificar. Esta loja tem 59 casos automatizados rodando em 5
+Teste automatizado só verifica o que alguém pensou em verificar. Esta loja tem 67 casos automatizados rodando em 5
 navegadores, axe-core em todas as telas e CI todo dia, e mesmo assim:
 
 - **quem usa só teclado não consegue comprar**: o carrinho não recebe foco ([BUG-13](bugs/BUG-13.md));
@@ -48,7 +48,7 @@ O resultado da comparação visual está no [BUG-20](bugs/BUG-20.md): 7 desvios 
 | [BUG-17](bugs/BUG-17.md) | Slider troca a cada 2 s e não pode ser pausado | 🟡 | P2 | Dynamic Catalog | ❌ Manual (depende de tempo) |
 | [BUG-18](bugs/BUG-18.md) | Lazy Load lista o tamanho L duas vezes e repete o catálogo sem fim | 🟡 | P3 | Dynamic Catalog | 🤖 O L duplicado (CT-DEF-15) |
 | [BUG-19](bugs/BUG-19.md) | "Voltar" depois da compra mostra resumo zerado com "$0" e Finish ativo | 🟢 | P3 | Checkout | 🤖 Automatizado (CT-DEF-16) |
-| [BUG-20](bugs/BUG-20.md) | Layout do `visual_user` diverge da referência em 7 pontos | 🟡 | P2 | Visual | ⚠️ Manual (comparação visual) |
+| [BUG-20](bugs/BUG-20.md) | Layout do `visual_user` diverge da referência em 7 pontos | 🟡 | P2 | Visual | 🤖 Teste visual por screenshot (CT-DEF-19) |
 | [BUG-21](bugs/BUG-21.md) | Campos do checkout só com placeholder e sem `autocomplete` | 🟡 | P2 | Acessibilidade | 🤖 O `autocomplete` (CT-DEF-17) |
 | [BUG-22](bugs/BUG-22.md) | Mesmo título em todas as páginas e nenhum `h1` | 🟢 | P3 | Acessibilidade | 🤖 Automatizado (CT-DEF-18) |
 | [BUG-23](bugs/BUG-23.md) | Botão do menu e pontos do slider pequenos demais para o toque | 🟢 | P3 | Mobile | 🤖 Os pontos do slider (CT-MOB-06) |
@@ -73,7 +73,7 @@ Esta é a parte que mais interessa para quem mantém a suíte: o motivo de cada 
 | **Funcionalidade nova sem teste** | BUG-17, BUG-18, BUG-25 | Exploração a cada entrega (checklist, item 1.7) |
 | **O axe-core não verifica isso** (teclado, foco, placeholder como rótulo, movimento) | BUG-13, BUG-16, BUG-17, BUG-21 | Checklist manual de acessibilidade, [seção 5](checklist.md#5-acessibilidade-wcag-22-aa-o-que-exige-uma-pessoa) |
 | **Partição de dados não testada** (entre "vazio" e "válido") | BUG-14, BUG-15 | Novas entradas nos testes orientados a dados |
-| **Visual fora do escopo da automação** | BUG-20 | FQA manual a cada mudança de layout |
+| **Visual fora do escopo da automação** (resolvido depois: teste visual por screenshot) | BUG-20 | Automatizado em CT-DEF-19; o FQA manual continua para layout novo, que ainda não tem referência |
 | **Camada errada** (status HTTP não aparece na tela) | BUG-24 | Monitor de disponibilidade ou teste de API |
 
 **Decisão de automação:** os 8 bugs candidatos **viraram teste automatizado** (CT-DEF-12 a CT-DEF-18 e CT-MOB-06, no

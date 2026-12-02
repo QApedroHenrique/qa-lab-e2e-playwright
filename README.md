@@ -8,7 +8,7 @@ com Page Objects, acessibilidade, defeitos reais documentados e CI no GitHub Act
 [![E2E](https://github.com/QApedroHenrique/qa-lab-e2e-playwright/actions/workflows/e2e.yml/badge.svg)](https://github.com/QApedroHenrique/qa-lab-e2e-playwright/actions/workflows/e2e.yml)
 ![Playwright](https://img.shields.io/badge/Playwright-1.65-2EAD33?logo=playwright&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
-![Testes](https://img.shields.io/badge/execuções-310-blue)
+![Testes](https://img.shields.io/badge/execuções-319-blue)
 ![Defeitos](https://img.shields.io/badge/defeitos_automa%C3%A7%C3%A3o-12-red)
 ![QA manual](https://img.shields.io/badge/defeitos_QA_manual-13-orange)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
@@ -30,7 +30,7 @@ com Page Objects, acessibilidade, defeitos reais documentados e CI no GitHub Act
 
 Este projeto é um **robô que usa a loja como um cliente de verdade**: abre o site, faz login, coloca produtos no
 carrinho, preenche os dados e finaliza a compra, conferindo cada detalhe pelo caminho. Ele faz isso em
-**Chrome, Firefox e Safari** e em **dois celulares** (Android e iPhone), totalizando **310 verificações** a cada execução.
+**Chrome, Firefox e Safari** e em **dois celulares** (Android e iPhone), totalizando **319 verificações** a cada execução.
 
 - 🛒 **O cliente consegue comprar?** O fluxo inteiro, do login à confirmação do pedido.
 - 🧾 **A conta fecha?** Subtotal, imposto de 8% e total conferidos centavo por centavo.
@@ -76,10 +76,11 @@ passo, evidência anotada, impacto e a decisão justificada de virar ou não tes
 | Carrinho | 5 | Remoção, persistência ao recarregar, continuar comprando |
 | Checkout | 6 | Fluxo completo, campos obrigatórios, **imposto e total em centavos** com 1, 3 e 6 itens |
 | Menu e navegação | 5 | Logout encerra a sessão de verdade, reset, links |
-| Mobile | 5 | Sem rolagem horizontal, uma coluna, menu e compra **por toque** |
+| Mobile | 6 | Sem rolagem horizontal, uma coluna, menu e compra **por toque**, tamanho do alvo de toque |
 | Acessibilidade | 3 | WCAG 2.1 A/AA com axe-core nas 7 telas |
-| Defeitos conhecidos | 11 | Comportamento correto com `test.fail`: monitora cada bug a cada execução |
-| **Total** | **59 casos** | **310 execuções** nos 5 projetos |
+| Visual | 7 | **Screenshot × referência aprovada** nas 7 telas da compra, pixel a pixel |
+| Defeitos conhecidos | 19 | Comportamento correto com `test.fail`: monitora cada bug a cada execução |
+| **Total** | **67 casos** | **319 execuções** nos 5 projetos |
 
 Catálogo completo com técnica ISTQB e prioridade: [**docs/casos-de-teste.md**](docs/casos-de-teste.md).
 
@@ -110,6 +111,19 @@ test('[CT-CHK-01] compra completa ...', async ({ inventario, carrinho, checkoutD
 Cada defeito vira um teste do comportamento **correto**, marcado com `test.fail`. Enquanto o bug existir, a suíte
 fica verde; se alguém corrigir, o teste "passa inesperadamente" e o CI avisa que o relatório precisa ser atualizado.
 Um script no CI garante que todo `BUG-NN` citado nos testes está no [relatório de defeitos](docs/relatorio-de-defeitos.md) e vice-versa.
+</details>
+
+<details>
+<summary><b>Teste visual: um FQA que roda sozinho</b></summary>
+
+Quatro dos 7 desvios de layout do `visual_user` (ícone girado, texto recuado, botão fora do card) não mudam nenhum
+texto nem atributo: só um olho humano os via. Agora cada tela é comparada pixel a pixel com a **referência aprovada**
+(a tela do `standard_user`), e o `visual_user` é comparado com essa mesma imagem
+([`tests/visual.spec.ts`](tests/visual.spec.ts)).
+- A referência é gerada **no ambiente do CI** (chromium em `ubuntu-24.04`, versão fixa), por um workflow próprio, num
+  branch, e só entra na `main` depois de alguém abrir as imagens. Gerada no Windows, ela teria outra fonte e falharia sempre.
+- Comparação estrita, sem tolerância: as 7 telas deram imagens idênticas em 5 repetições.
+- O texto do rodapé (com o ano) é mascarado; senão, toda virada de ano quebraria as 6 telas logadas.
 </details>
 
 <details>
@@ -187,7 +201,7 @@ Pré-requisito: **Node.js 20+**.
 ```bash
 npm ci
 npx playwright install --with-deps   # baixa Chromium, Firefox e WebKit
-npm test                             # 310 execuções nos 5 projetos
+npm test                             # 319 execuções nos 5 projetos
 ```
 
 | Comando | O que faz |

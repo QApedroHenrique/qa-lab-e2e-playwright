@@ -1,0 +1,51 @@
+name: Referências visuais
+
+# Gera as imagens de referência do teste visual (tests/visual.spec.ts) no MESMO ambiente em que o CI compara:
+# ubuntu-24.04 + chromium do Playwright. Referência gerada em outra máquina (Windows, macOS) teria outra fonte e
+# outro anti-aliasing, e todos os testes visuais falhariam no CI.
+#
+# Fluxo:
+#   1. push de um branch referencias-visuais/<motivo> (ou "Run workflow" nesse branch);
+#   2. este job gera as PNGs e faz commit no PRÓPRIO branch;
+#   3. alguém abre as imagens e confere que a tela está certa (é a referência aprovada do FQA);
+#   4. merge na main.
+# Nunca roda na main: referência nova sem revisão aprovaria qualquer coisa que estivesse na tela.
+
+on:
+  push:
+    branches: ['referencias-visuais/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    name: Gerar referências (chromium, ubuntu-24.04)
+    if: startsWith(github.ref_name, 'referencias-visuais/')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Só as telas do standard_user. Os CT-DEF usam o mesmo nome de arquivo de propósito (visual_user × referência):
+      # incluí-los gravaria a tela com defeito por cima da referência.
+      - name: Gerar referências
+        run: npx playwright test tests/visual.spec.ts --project=chromium --update-snapshots=all --grep-invert CT-DEF
+      - name: Commit no próprio branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/referencias-visuais/chromium-linux
+          if git diff --cached --quiet; then
+            echo "As referências geradas são iguais às do branch: nada a commitar." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m "chore: referências visuais geradas no CI (chromium, ubuntu-24.04)"
+          git push
+          echo "Referências atualizadas neste branch. Abra as imagens antes do merge." >> "$GITHUB_STEP_SUMMARY"

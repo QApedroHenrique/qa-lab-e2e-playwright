@@ -40,9 +40,14 @@ Node 20+ · Playwright Test · TypeScript (strict) · @axe-core/playwright · ES
   para o relatório como intermitente, sem teste automatizado (teste que falha ao acaso destrói a confiança na suíte).
 
 ## Convenções de teste
-- Todo teste tem ID no nome: `test('[CT-CHK-05] ...')`. Prefixos: LOG, INV, PRD, CAR, CHK, NAV, MOB, ACS, DEF.
+- Todo teste tem ID no nome: `test('[CT-CHK-05] ...')`. Prefixos: LOG, INV, PRD, CAR, CHK, NAV, MOB, ACS, VIS, DEF.
 - Teste novo ⇒ linha nova em `docs/casos-de-teste.md` (ID, cenário, técnica ISTQB, prioridade 🔴🟡🟢, projetos).
 - `@smoke` no título marca o caminho crítico (`npm run test:smoke`).
+- Teste visual (`tests/visual.spec.ts`): a referência é a do chromium no `ubuntu-24.04` do CI
+  (`tests/referencias-visuais/chromium-linux/`). **Nunca gerar referência na máquina local** para o CI: para criar ou
+  atualizar, faça push de um branch `referencias-visuais/<motivo>` (o workflow gera e faz commit nele), abra as imagens
+  e só então faça o merge. Atualização nunca inclui os CT-DEF (`--grep-invert CT-DEF`), que usam o mesmo nome de
+  arquivo. Fora do Linux o teste é pulado; `VISUAL_LOCAL=1` compara com referências locais (fora do git).
 
 ## Fluxo de trabalho com skills
 Para qualquer mudança não trivial, usar em ordem: `/task` → `/plano` → `/questionar` → `/feature` → `/revisar`.

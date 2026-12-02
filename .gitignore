@@ -5,3 +5,7 @@ blob-report/
 playwright/.cache/
 .env
 .claude/settings.local.json
+
+# Referências visuais locais: a versionada é só a do Linux do CI (tests/referencias-visuais/chromium-linux)
+tests/referencias-visuais/*-win32/
+tests/referencias-visuais/*-darwin/

@@ -16,7 +16,9 @@ export default tseslint.config(
       'playwright/no-force-option': 'error', // não "forçar" clique em elemento invisível
       'playwright/prefer-web-first-assertions': 'error', // asserções com retry automático
       'playwright/no-conditional-in-test': 'error',
-      'playwright/expect-expect': ['error', { assertFunctionNames: ['expect*', 'validar*'] }],
+      'playwright/expect-expect': ['error', { assertFunctionNames: ['expect*', 'validar*', 'compararComReferencia'] }],
+      // skip só com condição e motivo (ex.: teste visual fora do Linux do CI); skip incondicional continua barrado
+      'playwright/no-skipped-test': ['error', { allowConditional: true }],
     },
   },
 );

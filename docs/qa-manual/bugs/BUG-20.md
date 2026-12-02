@@ -50,3 +50,7 @@ verificado pelos testes funcionais, então só aparecem para quem olha a tela.
 ⚠️ **Manual**, com uma exceção: o ponto 3 (imagem errada) é verificável pelo `src` da imagem e já é a técnica do
 CT-DEF-01. O resto é comparação visual. Para automatizar, o caminho seria comparação de screenshot com baseline
 num ambiente fixo, e não asserções de DOM.
+
+🤖 **Automatizado (CT-DEF-19, 2026-12-01)** com o caminho sugerido acima: comparação de screenshot com referência
+num ambiente fixo (chromium no `ubuntu-24.04` do CI). A referência é a tela do `standard_user` (CT-VIS-02 e
+CT-VIS-04), e o `visual_user` é comparado com ela. Os 7 desvios aparecem na imagem de diferença do relatório.
