@@ -8,6 +8,11 @@ updates:
     groups:
       ferramentas:
         patterns: ["@playwright/*", "@axe-core/*", "eslint*", "typescript*", "@eslint/*"]
+    ignore:
+      # TypeScript 7 (reescrito em Go) ainda não é suportado pelo typescript-eslint: a 8.74 exige typescript <6.1, e o
+      # `npm ci` quebra por conflito de peerDependencies (PR #7). Remover quando o typescript-eslint aceitar a 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
